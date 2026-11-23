@@ -175,3 +175,125 @@ for employee in employees:
     print(employee.summary())
 
 #(D) Book Collections and Borrowing
+
+class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+        self._available = True
+
+    def is_available(self):
+        return self._available
+
+    def borrow(self):
+        if self._available:
+            self._available = False
+            return True
+
+        return False
+
+    def return_book(self):
+        if not self._available:
+            self._available = True
+            return True
+
+        return False
+
+    def __str__(self):
+        if self._available:
+            status = "Available"
+        else:
+            status = "Borrowed"
+
+        return (
+            f"Title: {self.title}, "
+            f"Author: {self.author}, "
+            f"Status: {status}"
+        )
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        # Reject duplicate titles (case-sensitive)
+        for existing_book in self.books:
+            if existing_book.title == book.title:
+                raise ValueError("A book with this title already exists")
+
+        self.books.append(book)
+
+    def borrow_book(self, title):
+        for book in self.books:
+            if book.title == title:
+                return book.borrow()
+
+        return False
+
+    def return_book(self, title):
+        for book in self.books:
+            if book.title == title:
+                return book.return_book()
+
+        return False
+
+    def list_available_books(self):
+        available_books = []
+
+        for book in self.books:
+            if book.is_available():
+                available_books.append(book)
+
+        return available_books
+
+
+# Driver code for Part (D)
+
+book1 = Book("Python Basics", "John")
+book2 = Book("Java Programming", "David")
+
+library = Library()
+
+library.add_book(book1)
+library.add_book(book2)
+
+print("\nAll Available Books:")
+
+for book in library.list_available_books():
+    print(book)
+
+
+# Borrow the same book twice
+print("\nBorrowing Python Basics:")
+
+print("First attempt:", library.borrow_book("Python Basics"))
+print("Second attempt:", library.borrow_book("Python Basics"))
+
+# Return the book
+print("Returning book:", library.return_book("Python Basics"))
+
+# Check availability
+print("Is Python Basics available?", book1.is_available())
+
+
+# Check available books again
+print("\nAvailable Books After Returning:")
+
+for book in library.list_available_books():
+    print(book)
+
+
+# Test unknown book
+print("\nUnknown Book Test:")
+print("Borrow unknown book:", library.borrow_book("C++ Basics"))
+print("Return unknown book:", library.return_book("C++ Basics"))
+
+
+# Test duplicate book
+print("\nDuplicate Book Test:")
+
+try:
+    library.add_book(Book("Python Basics", "Another Author"))
+except ValueError as e:
+    print("Duplicate rejected:", e)
