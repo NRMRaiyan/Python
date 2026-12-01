@@ -297,3 +297,118 @@ try:
     library.add_book(Book("Python Basics", "Another Author"))
 except ValueError as e:
     print("Duplicate rejected:", e)
+
+
+#(E) Demonstration and Design Comments
+
+print("\n========== STUDENT RESULTS ==========")
+
+# Create two students
+student1 = Student("Rafi", "101", 85)
+student2 = Student("Nila", "102", 47)
+
+print(student1)
+print(student2)
+
+# Test boundary marks: 50, 60, 70, 80
+print("\nBoundary Marks Testing:")
+
+boundary_marks = [50, 60, 70, 80]
+
+for mark in boundary_marks:
+    test_student = Student("Test Student", "999", mark)
+    print("Marks:", mark, "Grade:", test_student.get_grade())
+
+# STUDENT WALLET
+print("\n========== STUDENT WALLET ==========")
+
+# Use a student's name as the account holder
+account = BankAccount(student1.name, 1000)
+
+print("Bank Name:", BankAccount.bank_name)
+print("Account Holder:", account.account_holder)
+print("Opening Balance:", account.show_balance())
+
+# Valid transactions
+account.deposit(500)
+account.withdraw(300)
+
+print("Final Balance:", account.show_balance())
+
+# Test invalid transactions
+print("\nInvalid Transaction Testing:")
+
+try:
+    account.deposit(0)
+except ValueError as e:
+    print("Zero deposit rejected:", e)
+
+try:
+    account.withdraw(-200)
+except ValueError as e:
+    print("Negative withdrawal rejected:", e)
+
+try:
+    account.withdraw(2000)
+except ValueError as e:
+    print("Overdraw rejected:", e)
+
+
+# Balance should remain unchanged
+print("Balance after rejected transactions:", account.show_balance())
+
+
+# STAFF HIERARCHY
+print("\n========== STAFF SALARIES ==========")
+
+# Create one object of each employee class
+employee1 = Employee("Rahim", 25000)
+developer1 = Developer("Karim", 30000, 5000)
+manager1 = Manager("Hasan", 40000, 10000)
+
+# Polymorphism: different employee objects in one list
+employees = [employee1, developer1, manager1]
+
+for employee in employees:
+    print(employee.summary())
+
+# BOOK COLLECTION AND BORROWING
+print("\n========== LIBRARY SYSTEM ==========")
+
+# Create two books
+book1 = Book("Python Basics", "John")
+book2 = Book("Java Programming", "David")
+
+# Create library and add books
+library = Library()
+
+library.add_book(book1)
+library.add_book(book2)
+
+print("\nAvailable Books:")
+
+for book in library.list_available_books():
+    print(book)
+
+
+# Borrow the same book twice, then return it
+print("\nBorrowing and Returning:")
+
+print("First borrowing attempt:",
+      library.borrow_book("Python Basics"))
+
+print("Second borrowing attempt:",
+      library.borrow_book("Python Basics"))
+
+print("Returning the book:",
+      library.return_book("Python Basics"))
+
+print("Is Python Basics available?",
+      book1.is_available())
+
+
+# Display available books again
+print("\nAvailable Books After Returning:")
+
+for book in library.list_available_books():
+    print(book)
