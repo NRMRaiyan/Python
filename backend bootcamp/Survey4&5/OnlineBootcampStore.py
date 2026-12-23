@@ -204,3 +204,53 @@ class Inventory:
             total += product.price * product.get_quantity()
 
         return total
+
+# (c) Interchangeable Payment Methods
+
+from abc import ABC, abstractmethod
+
+
+# Abstract parent class
+class PaymentMethod(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+# Child class 1
+class CardPayment(PaymentMethod):
+
+    def pay(self, amount):
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool) or amount <= 0:
+            raise ValueError("Payment amount must be positive")
+
+        print(f"Card payment: Tk. {amount}")
+        return True
+
+
+# Child class 2
+class MobileWalletPayment(PaymentMethod):
+
+    def pay(self, amount):
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool) or amount <= 0:
+            raise ValueError("Payment amount must be positive")
+
+        print(f"Mobile wallet payment: Tk. {amount}")
+        return True
+
+
+# Child class 3
+class CashPayment(PaymentMethod):
+
+    def pay(self, amount):
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool) or amount <= 0:
+            raise ValueError("Payment amount must be positive")
+
+        print(f"Cash payment: Tk. {amount}")
+        return True
+
+
+# Common checkout function
+def checkout(payment_method, amount):
+    return payment_method.pay(amount)
