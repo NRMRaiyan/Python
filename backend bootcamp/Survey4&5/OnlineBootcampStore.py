@@ -209,14 +209,12 @@ class Inventory:
 
 from abc import ABC, abstractmethod
 
-
 # Abstract parent class
 class PaymentMethod(ABC):
 
     @abstractmethod
     def pay(self, amount):
         pass
-
 
 # Child class 1
 class CardPayment(PaymentMethod):
@@ -228,7 +226,6 @@ class CardPayment(PaymentMethod):
         print(f"Card payment: Tk. {amount}")
         return True
 
-
 # Child class 2
 class MobileWalletPayment(PaymentMethod):
 
@@ -238,7 +235,6 @@ class MobileWalletPayment(PaymentMethod):
 
         print(f"Mobile wallet payment: Tk. {amount}")
         return True
-
 
 # Child class 3
 class CashPayment(PaymentMethod):
@@ -250,7 +246,27 @@ class CashPayment(PaymentMethod):
         print(f"Cash payment: Tk. {amount}")
         return True
 
-
 # Common checkout function
 def checkout(payment_method, amount):
     return payment_method.pay(amount)
+
+# (d) Orders and Object Relationships
+
+class OrderItem:
+
+    def __init__(self, product, quantity):
+        if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
+            raise ValueError("Quantity must be a positive integer")
+
+        if quantity > product.get_quantity():
+            raise ValueError("Not enough stock")
+
+        # Association: OrderItem references an existing Product.
+        self.product = product
+        self.quantity = quantity
+
+        # Store the product's current price.
+        self.unit_price = product.price
+
+    def subtotal(self):
+        return self.unit_price * self.quantity
