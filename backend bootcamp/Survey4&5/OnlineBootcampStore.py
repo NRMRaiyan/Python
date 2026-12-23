@@ -117,7 +117,90 @@ class Admin(User):
 def show_permissions(user):
     print(user.username, "Permissions:", user.permissions())
 
-
+# Check the code
 print(User.validate_username("Rafi_123"))
 print(User.validate_username("Ra"))
 print(User.validate_username("Rafi 123"))
+
+# (b) Products and Inventory
+
+class Product:
+
+    def __init__(self, name, price, quantity):
+
+        # Validate product name
+        if not isinstance(name, str) or name.strip() == "":
+            raise ValueError("Product name cannot be empty")
+
+        # Validate price
+        if (not isinstance(price, (int, float))
+                or isinstance(price, bool) or price <= 0):
+            raise ValueError("Price must be a positive number")
+
+        # Validate stock quantity
+        if (not isinstance(quantity, int)
+                or isinstance(quantity, bool) or quantity < 0):
+            raise ValueError("Quantity must be a non-negative integer")
+
+        self.name = name
+        self.price = price
+
+        # Encapsulation: stock is stored internally
+        self._quantity = quantity
+
+    def get_quantity(self):
+        return self._quantity
+
+    def reduce_stock(self, amount):
+
+        if (not isinstance(amount, int)
+                or isinstance(amount, bool) or amount <= 0):
+            raise ValueError("Reduction must be a positive integer")
+
+        if amount > self._quantity:
+            raise ValueError("Not enough stock")
+
+        self._quantity -= amount
+
+    def __str__(self):
+        return (
+            f"Product: {self.name}, "
+            f"Price: {self.price}, "
+            f"Quantity: {self._quantity}"
+        )
+
+
+class Inventory:
+
+    def __init__(self):
+        self.products = []
+
+    def add_product(self, product):
+
+        for existing_product in self.products:
+            if existing_product.name == product.name:
+                raise ValueError("Product already exists")
+
+        self.products.append(product)
+
+    def show_products(self):
+
+        for product in self.products:
+            print(product)
+
+    def find_product(self, name):
+
+        for product in self.products:
+            if product.name == name:
+                return product
+
+        return None
+
+    def total_inventory_value(self):
+
+        total = 0
+
+        for product in self.products:
+            total += product.price * product.get_quantity()
+
+        return total
